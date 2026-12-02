@@ -3,7 +3,6 @@ import { NextResponse } from "next/server";
 
 const isProtectedRoute = createRouteMatcher([
   '/dashboard(.*)',
-  '/api/demos(.*)',
   '/api/artists(.*)',
   '/api/events(.*)',
   '/api/dropbox-usage(.*)',

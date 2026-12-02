@@ -3,8 +3,8 @@ import { redirect } from 'next/navigation'
 import { currentUser } from '@clerk/nextjs/server'
 
 export const metadata: Metadata = {
-  title: 'Demo Submission Dashboard - Home',
-  description: 'Manage music demo submissions with role-based access control',
+  title: 'Collecting Dots Dashboard - Home',
+  description: 'Manage the Collecting Dots website',
 }
 
 export default async function HomePage() {
@@ -22,10 +22,10 @@ export default async function HomePage() {
         <div className="max-w-md w-full space-y-8 text-center">
           <div>
             <h1 className="mb-4 font-display text-4xl text-foreground">
-              Demo Dashboard
+              Collecting Dots Dashboard
             </h1>
             <p className="mb-8 text-lg text-muted-foreground">
-              Professional music demo submission management system
+              Manage the website's events, artists and merch
             </p>
           </div>
           
@@ -47,10 +47,10 @@ export default async function HomePage() {
               <div className="rounded-2xl border bg-card p-4">
                 <h3 className="mb-2 font-medium text-foreground">Features</h3>
                 <ul className="space-y-1 text-left">
-                  <li>• Role-based access control</li>
-                  <li>• Demo submission tracking</li>
-                  <li>• Status management workflow</li>
-                  <li>• Secure authentication</li>
+                  <li>• Events and the archive</li>
+                  <li>• Artists and their links</li>
+                  <li>• Merch</li>
+                  <li>• Opening and closing demo submissions</li>
                 </ul>
               </div>
             </div>

@@ -7,28 +7,7 @@ export { apiClient, ApiClient, ApiClientError } from './api-client'
 export type * from './types'
 
 // Export services
-export { demoService, DemoService } from './demo-service'
 export { authService, AuthService } from './auth-service'
-export { EmailService, getEmailService } from './email'
-
-// Export email templates for customization
-export {
-  getDemoLikedEmail,
-  getDemoRejectedEmail,
-  getDemoApprovedEmail,
-} from './email-templates'
-
-// Export demo-specific types for convenience
-export type {
-  Demo,
-  DemoStatus,
-  DemoCreateRequest,
-  DemoUpdateRequest,
-  DemoFilterParams,
-  DemoCounts,
-  DashboardData,
-  DemosApiResponse
-} from './demo-service'
 
 // Export auth-specific types for convenience
 export type {

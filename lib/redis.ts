@@ -38,7 +38,6 @@ export const redis = {
  * Cache keys used throughout the application
  */
 export const CACHE_KEYS = {
-  DEMOS: 'demos:cache',
   DROPBOX_TOKEN: 'dropbox:access_token',
   SETTINGS_DEMO_SUBMISSION_ENABLED: 'settings:demo_submission_enabled',
 } as const
@@ -47,6 +46,5 @@ export const CACHE_KEYS = {
  * Cache TTL durations in seconds
  */
 export const CACHE_TTL = {
-  DEMOS: 15 * 60, // 15 minutes
   DROPBOX_TOKEN: 3.5 * 60 * 60, // 3.5 hours
 } as const

@@ -6,7 +6,7 @@ import { RoleSwitcher } from "@/components/ui/role-switcher"
 import { StorageUsage } from "@/components/ui/storage-usage"
 import { useRole } from "@/lib/providers/role-provider"
 import { UserButton } from "@clerk/nextjs"
-import { LayoutDashboard, Settings, Calendar, Users, ShoppingBag } from "lucide-react"
+import { Settings, Calendar, Users, ShoppingBag } from "lucide-react"
 
 interface DashboardLayoutProps {
   children: React.ReactNode
@@ -17,11 +17,6 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   
   // Define navigation items - using /dashboard as base path now
   const navItems: NavItem[] = [
-    {
-      title: "Dashboard",
-      href: `/dashboard`,
-      icon: LayoutDashboard,
-    },
     {
       title: "Events",
       href: `/dashboard/events`,
@@ -66,8 +61,8 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
           <div className="flex h-14 items-center justify-between gap-3 px-4 lg:h-[72px] lg:px-8">
             <img src="/cd-logo.svg" alt="Collecting Dots" className="h-5 w-auto min-w-0 lg:hidden" />
             <div className="hidden min-w-0 lg:block">
-              <h1 className="truncate font-semibold">Demo Dashboard - {roleDisplayName} View</h1>
-              <p className="truncate text-sm text-muted-foreground">Manage your demo submissions</p>
+              <h1 className="truncate font-semibold">Collecting Dots Dashboard - {roleDisplayName} View</h1>
+              <p className="truncate text-sm text-muted-foreground">Manage the website's events, artists and merch</p>
             </div>
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
               <span className="hidden text-sm text-muted-foreground xl:inline">Current Role:</span>

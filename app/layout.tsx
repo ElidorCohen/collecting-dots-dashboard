@@ -17,9 +17,9 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  title: 'Demo Submission Dashboard',
-  description: 'A professional dashboard for managing music demo submissions with role-based access for label assistants and owners.',
-  keywords: ['music', 'demo', 'submission', 'dashboard', 'label'],
+  title: 'Collecting Dots Dashboard',
+  description: 'Manage the Collecting Dots website: events, artists, merch and demo submissions.',
+  keywords: ['music', 'dashboard', 'label'],
 }
 
 export default function RootLayout({
