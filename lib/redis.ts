@@ -41,7 +41,7 @@ export const redis = {
 export const CACHE_KEYS = {
   DROPBOX_TOKEN: 'dropbox:access_token',
   SETTINGS_DEMO_SUBMISSION_ENABLED: 'settings:demo_submission_enabled',
-  // The website adds every demo submission here (newest first); the demos themselves go to demos@
+  // The website adds every demo submission here (newest first); the demos themselves go to demos@'s inbox and Drive
   DEMO_SUBMISSIONS: 'demos:submissions',
 } as const
 

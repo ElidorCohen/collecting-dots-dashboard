@@ -10,10 +10,11 @@ export type DemoSubmission = {
   email: string
   tracks: string[]
   delivered: boolean
+  folder_url?: string
 }
 
-// The latest demo submissions, newest first. The website records them; the files and the
-// conversation with the artist live in the demos@ inbox.
+// The latest demo submissions, newest first. The website records them; the files live in
+// demos@'s Drive and the conversation with the artist in its inbox.
 export async function GET() {
   try {
     const { userId } = await auth()

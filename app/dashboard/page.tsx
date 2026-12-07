@@ -116,7 +116,10 @@ export default function SubmissionsPage() {
                       {!submission.delivered && (
                         <p className="mt-2 flex items-center gap-1.5 text-sm text-destructive">
                           <AlertTriangle className="h-4 w-4 shrink-0" />
-                          Did not reach the inbox. The tracks are in Dropbox under /demos/submitted.
+                          Did not reach the inbox.{' '}
+                          {submission.folder_url
+                            ? <a href={submission.folder_url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Open the tracks in Drive</a>
+                            : 'The tracks are in the demos@ Drive.'}
                         </p>
                       )}
                     </div>
