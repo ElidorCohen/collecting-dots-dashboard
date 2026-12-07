@@ -47,6 +47,7 @@ export default async function HomePage() {
               <div className="rounded-2xl border bg-card p-4">
                 <h3 className="mb-2 font-medium text-foreground">Features</h3>
                 <ul className="space-y-1 text-left">
+                  <li>• New demo submissions</li>
                   <li>• Events and the archive</li>
                   <li>• Artists and their links</li>
                   <li>• Merch</li>

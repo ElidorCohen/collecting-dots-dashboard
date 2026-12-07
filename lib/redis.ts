@@ -32,6 +32,7 @@ export const redis = {
     return getRedisClient().set(key, value)
   },
   del: (key: string) => getRedisClient().del(key),
+  lrange: <T = any>(key: string, start: number, stop: number) => getRedisClient().lrange<T>(key, start, stop),
 }
 
 /**
@@ -40,6 +41,8 @@ export const redis = {
 export const CACHE_KEYS = {
   DROPBOX_TOKEN: 'dropbox:access_token',
   SETTINGS_DEMO_SUBMISSION_ENABLED: 'settings:demo_submission_enabled',
+  // The website adds every demo submission here (newest first); the demos themselves go to demos@
+  DEMO_SUBMISSIONS: 'demos:submissions',
 } as const
 
 /**
