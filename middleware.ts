@@ -6,7 +6,6 @@ const isProtectedRoute = createRouteMatcher([
   '/api/demo-submissions(.*)',
   '/api/artists(.*)',
   '/api/events(.*)',
-  '/api/dropbox-usage(.*)',
   '/api/merch(.*)',
 ])
 

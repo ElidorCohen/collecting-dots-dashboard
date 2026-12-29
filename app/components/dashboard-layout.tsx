@@ -3,7 +3,6 @@
 import { BottomNav, Sidebar, type NavItem } from "@/components/ui/sidebar"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { RoleSwitcher } from "@/components/ui/role-switcher"
-import { StorageUsage } from "@/components/ui/storage-usage"
 import { useRole } from "@/lib/providers/role-provider"
 import { UserButton } from "@clerk/nextjs"
 import { Inbox, Settings, Calendar, Users, ShoppingBag } from "lucide-react"
@@ -56,7 +55,6 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
         items={navItems}
         bottomItems={bottomItems}
         appName={appName}
-        footer={collapsed => <StorageUsage collapsed={collapsed} />}
       />
 
       {/* Main content area */}
@@ -81,10 +79,6 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
         {/* Main content */}
         <main className="flex-1 pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-0">
           <div className="mx-auto max-w-5xl px-4 py-5 sm:px-6 lg:px-8 lg:py-8">
-            {/* The sidebar holds this on desktop */}
-            <div className="mb-5 lg:hidden">
-              <StorageUsage />
-            </div>
             {children}
           </div>
         </main>

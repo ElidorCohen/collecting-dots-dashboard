@@ -17,8 +17,6 @@ interface SidebarProps {
   items: NavItem[]
   bottomItems?: NavItem[]
   appName?: string
-  /** Sits above the bottom items; receives whether the sidebar is collapsed. */
-  footer?: (collapsed: boolean) => React.ReactNode
 }
 
 // /dashboard is the prefix of every page, so it only matches itself
@@ -26,7 +24,7 @@ function isActive(pathname: string | null, href: string) {
   return pathname === href || (href !== "/dashboard" && pathname?.startsWith(href + "/"))
 }
 
-export function Sidebar({ items, bottomItems = [], appName = "Dashboard", footer }: SidebarProps) {
+export function Sidebar({ items, bottomItems = [], appName = "Dashboard" }: SidebarProps) {
   const [isCollapsed, setIsCollapsed] = React.useState(false)
   const pathname = usePathname()
 
@@ -83,8 +81,6 @@ export function Sidebar({ items, bottomItems = [], appName = "Dashboard", footer
       </div>
 
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-3">{items.map(navLink)}</nav>
-
-      {footer && <div className={cn("border-t px-4 py-3.5", isCollapsed && "px-3")}>{footer(isCollapsed)}</div>}
 
       {bottomItems.length > 0 && <div className="space-y-1 border-t px-3 py-3">{bottomItems.map(navLink)}</div>}
 
