@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { denyAccess } from '@/lib/access'
 import { getValidAccessToken, readDropboxJson, writeDropboxJson } from '@/lib/dropbox'
 
 const EVENTS_FILE_PATH = '/events/events.json'
@@ -131,6 +132,9 @@ const reason = (error: unknown) => error instanceof Error ? error.message : Stri
  * GET /api/events - Fetch all events from Dropbox
  */
 export async function GET() {
+  const denied = await denyAccess()
+  if (denied) return denied
+
   try {
     const accessToken = await getValidAccessToken()
     const eventsData = await readEvents(accessToken)
@@ -149,6 +153,9 @@ export async function GET() {
  * POST /api/events - Add a new event to events.json
  */
 export async function POST(request: NextRequest) {
+  const denied = await denyAccess()
+  if (denied) return denied
+
   try {
     const body = await request.json()
 
@@ -182,6 +189,9 @@ export async function POST(request: NextRequest) {
  * PUT /api/events - Update an existing event in events.json
  */
 export async function PUT(request: NextRequest) {
+  const denied = await denyAccess()
+  if (denied) return denied
+
   try {
     const body = await request.json()
     const { index } = body
@@ -250,6 +260,9 @@ export async function PUT(request: NextRequest) {
  * DELETE /api/events - Delete an event from events.json
  */
 export async function DELETE(request: NextRequest) {
+  const denied = await denyAccess()
+  if (denied) return denied
+
   try {
     const { searchParams } = new URL(request.url)
     const index = searchParams.get('index')
@@ -306,6 +319,9 @@ export async function DELETE(request: NextRequest) {
  * PATCH /api/events - Set how many days past events stay in the website's main section: { recentDays }
  */
 export async function PATCH(request: NextRequest) {
+  const denied = await denyAccess()
+  if (denied) return denied
+
   try {
     const { recentDays } = await request.json()
     if (!Number.isInteger(recentDays) || recentDays < 0 || recentDays > 365) {

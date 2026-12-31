@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { auth } from '@clerk/nextjs/server'
+import { denyAccess } from '@/lib/access'
 import { redis, CACHE_KEYS } from '@/lib/redis'
 
 export type DemoSubmission = {
@@ -16,9 +16,10 @@ export type DemoSubmission = {
 // The latest demo submissions, newest first. The website records them; the files live in
 // demos@'s Drive and the conversation with the artist in its inbox.
 export async function GET() {
+  const denied = await denyAccess()
+  if (denied) return denied
+
   try {
-    const { userId } = await auth()
-    if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     const submissions = await redis.lrange<DemoSubmission>(CACHE_KEYS.DEMO_SUBMISSIONS, 0, 199)
     return NextResponse.json({ submissions })
   } catch (error) {

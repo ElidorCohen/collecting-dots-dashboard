@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { denyAccess } from '@/lib/access'
 
 const HEADERS = { 'User-Agent': 'Mozilla/5.0 (compatible; CollectingDotsDashboard/1.0)', 'Accept': 'application/json, text/html' }
 
@@ -58,6 +59,9 @@ async function fromPage(link: URL) {
  * GET /api/merch/lookup?url=… - Product details read from a shop link, to fill the form
  */
 export async function GET(request: NextRequest) {
+  const denied = await denyAccess()
+  if (denied) return denied
+
   let link: URL
   try {
     link = new URL(request.nextUrl.searchParams.get('url') || '')

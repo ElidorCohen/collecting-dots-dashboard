@@ -1,23 +1,20 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
 import { NextResponse } from "next/server";
 
-const isProtectedRoute = createRouteMatcher([
-  '/dashboard(.*)',
-  '/api/demo-submissions(.*)',
-  '/api/artists(.*)',
-  '/api/events(.*)',
-  '/api/merch(.*)',
+// Everything needs a sign-in except these pages, so a new or oddly written address is closed by default
+const isPublicRoute = createRouteMatcher([
+  '/',
+  '/sign-in(.*)',
+  '/sign-up(.*)',
+  '/unauthorized',
 ])
 
 export default clerkMiddleware(async (auth, req) => {
-  const { userId } = await auth();
-
-  // Allow public routes
-  if (!isProtectedRoute(req)) {
+  if (isPublicRoute(req)) {
     return NextResponse.next();
   }
 
-  // If it's a protected route and user is not signed in, redirect to sign-in
+  const { userId } = await auth();
   if (!userId) {
     // A redirected fetch would read the sign-in page as a success, so API calls get a plain 401
     if (req.nextUrl.pathname.startsWith('/api/')) {
@@ -26,8 +23,7 @@ export default clerkMiddleware(async (auth, req) => {
     return NextResponse.redirect(new URL('/sign-in', req.url));
   }
 
-  // User is authenticated - allow access
-  // Role is managed client-side via the role switcher
+  // Signed in; whether the email is approved is checked in lib/access.ts, by every page and API route
   return NextResponse.next();
 });
 

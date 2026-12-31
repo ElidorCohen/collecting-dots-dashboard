@@ -1,17 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@clerk/nextjs/server'
+import { denyAccess } from '@/lib/access'
 import {
   getDemoSubmissionEnabled,
   setDemoSubmissionEnabled,
 } from '@/lib/services/settings-service'
 
 export async function GET() {
-  try {
-    const { userId } = await auth()
-    if (!userId) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
+  const denied = await denyAccess()
+  if (denied) return denied
 
+  try {
     const enabled = await getDemoSubmissionEnabled()
     return NextResponse.json({ enabled })
   } catch (error) {
@@ -21,12 +19,10 @@ export async function GET() {
 }
 
 export async function PATCH(request: NextRequest) {
-  try {
-    const { userId } = await auth()
-    if (!userId) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
+  const denied = await denyAccess()
+  if (denied) return denied
 
+  try {
     const body = await request.json()
     if (typeof body?.enabled !== 'boolean') {
       return NextResponse.json(

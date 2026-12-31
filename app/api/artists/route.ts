@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { denyAccess } from '@/lib/access'
 import { getValidAccessToken, readDropboxJson, writeDropboxJson } from '@/lib/dropbox'
 import { normalizeArtist, spotifyArtistId, validateArtist, type Artist } from '@/lib/artist-fields'
 
@@ -44,6 +45,9 @@ const reason = (error: unknown) => error instanceof Error ? error.message : Stri
  * GET /api/artists - Fetch all artists from Dropbox
  */
 export async function GET() {
+  const denied = await denyAccess()
+  if (denied) return denied
+
   try {
     const accessToken = await getValidAccessToken()
     const artistsData = await readArtists(accessToken)
@@ -62,6 +66,9 @@ export async function GET() {
  * POST /api/artists - Add a new artist to artist_urls.json
  */
 export async function POST(request: NextRequest) {
+  const denied = await denyAccess()
+  if (denied) return denied
+
   try {
     const { artist: newArtist, error } = parseArtist(await request.json())
     if (error) {
@@ -100,6 +107,9 @@ export async function POST(request: NextRequest) {
  * PUT /api/artists - Update an existing artist in artist_urls.json
  */
 export async function PUT(request: NextRequest) {
+  const denied = await denyAccess()
+  if (denied) return denied
+
   try {
     const body = await request.json()
     const { index } = body
@@ -173,6 +183,9 @@ export async function PUT(request: NextRequest) {
  * DELETE /api/artists - Delete an artist from artist_urls.json
  */
 export async function DELETE(request: NextRequest) {
+  const denied = await denyAccess()
+  if (denied) return denied
+
   try {
     const { searchParams } = new URL(request.url)
     const index = searchParams.get('index')

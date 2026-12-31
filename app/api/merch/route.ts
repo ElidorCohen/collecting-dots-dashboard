@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { denyAccess } from '@/lib/access'
 import { getValidAccessToken, readDropboxJson, writeDropboxJson } from '@/lib/dropbox'
 import { MERCH_FILE_PATH, normalizeProduct, validateProduct, type MerchProduct } from '@/lib/merch'
 import seed from '@/lib/merch-seed.json'
@@ -55,6 +56,9 @@ const reason = (error: unknown) => error instanceof Error ? error.message : Stri
  * GET /api/merch - All merch products, in website order
  */
 export async function GET() {
+  const denied = await denyAccess()
+  if (denied) return denied
+
   try {
     const accessToken = await getValidAccessToken()
     return NextResponse.json(await readMerch(accessToken))
@@ -68,6 +72,9 @@ export async function GET() {
  * POST /api/merch - Add a product at the end of the list
  */
 export async function POST(request: NextRequest) {
+  const denied = await denyAccess()
+  if (denied) return denied
+
   try {
     const { product, error } = parseProduct(await request.json())
     if (error) {
@@ -91,6 +98,9 @@ export async function POST(request: NextRequest) {
  * PUT /api/merch - Update the product at an index
  */
 export async function PUT(request: NextRequest) {
+  const denied = await denyAccess()
+  if (denied) return denied
+
   try {
     const body = await request.json()
     const { product, error } = parseProduct(body)
@@ -119,6 +129,9 @@ export async function PUT(request: NextRequest) {
  * PATCH /api/merch - Reorder: { order: [ids…] } lists every product id in the new website order
  */
 export async function PATCH(request: NextRequest) {
+  const denied = await denyAccess()
+  if (denied) return denied
+
   try {
     const { order } = await request.json()
     if (!Array.isArray(order)) {
@@ -147,6 +160,9 @@ export async function PATCH(request: NextRequest) {
  * DELETE /api/merch?index=n - Remove a product
  */
 export async function DELETE(request: NextRequest) {
+  const denied = await denyAccess()
+  if (denied) return denied
+
   try {
     const accessToken = await getValidAccessToken()
     const { products } = await readMerch(accessToken)
