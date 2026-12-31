@@ -386,7 +386,7 @@ export default function EventsPage() {
           <Card className="gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
             <div className="min-w-0">
               <p className="font-medium text-foreground">{shownCount} of {events.length} on the website&rsquo;s main events section</p>
-              <p className="text-sm text-muted-foreground">Older events stay in the Full Programme archive.</p>
+              <p className="text-sm text-muted-foreground">{shownCount === 0 && <>The website now says &ldquo;No upcoming events&rdquo;. </>}Older events stay in the Full Programme archive.</p>
             </div>
             <div className="flex items-center gap-2">
               <Label htmlFor="recent-days" className="shrink-0 text-sm text-muted-foreground">Keep past events for</Label>

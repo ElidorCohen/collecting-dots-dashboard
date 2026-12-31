@@ -1,8 +1,8 @@
 /**
  * Which events the website's main events section shows, using the website's own rules
  * (collecting-dots-frontend lib/events.ts featuredEvents): upcoming events, latest added first,
- * then past events from the last recentDays days, three at most. With nothing current it falls
- * back to the most recent past events. Everything else is still listed in the Full Programme.
+ * then past events from the last recentDays days, three at most. With nothing current it shows
+ * none and says "No upcoming events". Everything else is still listed in the Full Programme.
  */
 
 export const DEFAULT_RECENT_DAYS = 30
@@ -32,7 +32,7 @@ export function eventStatuses(events: { date: string }[], recentDays: number, no
   const upcoming = readable.filter(event => event.time >= boundary).sort((a, b) => b.added - a.added)
   const past = readable.filter(event => event.time < boundary).sort((a, b) => b.time - a.time)
   const current = [...upcoming, ...past.filter(event => event.time >= cutoff)]
-  const shown = new Set((current.length ? current : past).slice(0, MAIN_SECTION_SIZE).map(event => event.added))
+  const shown = new Set(current.slice(0, MAIN_SECTION_SIZE).map(event => event.added))
   const recent = new Set(current.map(event => event.added))
 
   return dated.map(({ added, time }) => {
